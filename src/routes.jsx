@@ -6,14 +6,18 @@ import EntityPage from './pages/EntityPage.jsx';
 import EntityDetail from './pages/EntityDetail.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Placeholder from './pages/Placeholder.jsx';
+import TccList from './pages/TccList.jsx';
+import TccForm from './pages/TccForm.jsx';
+import TccDetail from './pages/TccDetail.jsx';
 import { ENTITIES } from './pages/entities.js';
 
-// Clarisse: trocar os Placeholder de /tccs pelas telas TccList, TccForm e TccDetail.
 // Brenda: trocar o Placeholder de / pelo Dashboard.
 export const routes = [
   { index: true, element: <Placeholder title="Dashboard" owner="Brenda" /> },
-  { path: 'tccs', element: <Placeholder title="TCCs" owner="Clarisse" /> },
-  { path: 'tccs/:id', element: <Placeholder title="Detalhe do TCC" owner="Clarisse" /> },
+  { path: 'tccs', element: <TccList /> },
+  { path: 'tccs/novo', element: <TccForm /> },
+  { path: 'tccs/:id', element: <TccDetail /> },
+  { path: 'tccs/:id/editar', element: <TccForm /> },
 
   ...ENTITIES.flatMap((entity) => [
     // key={entity.key}: ao trocar de /cursos para /alunos o React monta a página
