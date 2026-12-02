@@ -6,12 +6,12 @@ import EntityPage from './pages/EntityPage.jsx';
 import EntityDetail from './pages/EntityDetail.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Placeholder from './pages/Placeholder.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import { ENTITIES } from './pages/entities.js';
 
 // Clarisse: trocar os Placeholder de /tccs pelas telas TccList, TccForm e TccDetail.
-// Brenda: trocar o Placeholder de / pelo Dashboard.
 export const routes = [
-  { index: true, element: <Placeholder title="Dashboard" owner="Brenda" /> },
+  { index: true, element: <Dashboard /> },
   { path: 'tccs', element: <Placeholder title="TCCs" owner="Clarisse" /> },
   { path: 'tccs/:id', element: <Placeholder title="Detalhe do TCC" owner="Clarisse" /> },
 
