@@ -165,7 +165,12 @@ function TccFormContent({ tcc }) {
       if (name === 'orientador' && !v.presidente) next.presidente = value;
       return next;
     });
-    setErrors((e) => (e[name] ? { ...e, [name]: undefined } : e));
+    setErrors((e) => {
+      const next = { ...e, [name]: undefined };
+      // Se o presidente foi preenchido automaticamente, o erro dele também some.
+      if (name === 'orientador' && !values.presidente) next.presidente = undefined;
+      return next;
+    });
   };
 
   const focusField = (name) => document.getElementById(`field-${name}`)?.focus();
