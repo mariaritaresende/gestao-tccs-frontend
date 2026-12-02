@@ -5,15 +5,14 @@
 import EntityPage from './pages/EntityPage.jsx';
 import EntityDetail from './pages/EntityDetail.jsx';
 import NotFound from './pages/NotFound.jsx';
-import Placeholder from './pages/Placeholder.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import TccList from './pages/TccList.jsx';
 import TccForm from './pages/TccForm.jsx';
 import TccDetail from './pages/TccDetail.jsx';
 import { ENTITIES } from './pages/entities.js';
 
-// Brenda: trocar o Placeholder de / pelo Dashboard.
 export const routes = [
-  { index: true, element: <Placeholder title="Dashboard" owner="Brenda" /> },
+  { index: true, element: <Dashboard /> },
   { path: 'tccs', element: <TccList /> },
   { path: 'tccs/novo', element: <TccForm /> },
   { path: 'tccs/:id', element: <TccDetail /> },
