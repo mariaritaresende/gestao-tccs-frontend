@@ -932,8 +932,9 @@ a {
   display: block;
   width: 100%;
   height: auto;
+  /* Com poucos semestres o viewBox é estreito e o SVG esticaria demais. */
+  max-height: 260px;
 }
-
 .chart-value {
   font-size: 12px;
   font-weight: 600;
