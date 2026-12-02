@@ -2,7 +2,9 @@
  * Tabela genérica com ordenação por coluna e paginação, feitas no navegador.
  * (A API do professor não pagina: cada endpoint devolve a lista inteira.)
  *
- * columns: [{ key, label, value?(row), link?(row), title?(row), align?, width?, sortable? }]
+ * columns: [{ key, label, value?(row), link?(row), render?(row), title?(row), align?, width?, sortable? }]
+ * render?(row): conteúdo da célula como componente (ex.: <StatusChanger />).
+ * A ordenação continua usando value(row), então ordenar por status funciona.
  * actions?(row): botões da última coluna.
  * resetKey: mude este valor (ex.: termo de busca) para voltar à página 1.
  */
@@ -108,7 +110,7 @@ export default function DataTable({
                   const text = v === null || v === undefined || v === '' ? '—' : v;
                   return (
                     <td key={col.key} style={{ textAlign: col.align }} title={col.title?.(row)} data-label={col.label}>
-                      {col.link ? <Link to={col.link(row)}>{text}</Link> : text}
+                      {col.render ? col.render(row) : col.link ? <Link to={col.link(row)}>{text}</Link> : text}
                     </td>
                   );
                 })}
