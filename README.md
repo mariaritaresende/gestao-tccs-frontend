@@ -50,7 +50,8 @@ src/
 | Parte | Quem | Status |
 |---|---|---|
 | Base, API, rotas e cadastros (unidades, departamentos, cursos, alunos, professores) | Maria Rita | pronto |
-| TCCs: listagem, cadastro, status, PDF | Clarisse | pronto || Dashboard, tema, responsividade, entrega | Brenda | pronto |
+| TCCs: listagem, cadastro, status, PDF | Clarisse | pronto |
+| Dashboard, tema, responsividade, entrega | Brenda | pronto |
 
 ## Dashboard e tema
 
